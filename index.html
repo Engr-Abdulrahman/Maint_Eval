@@ -193,6 +193,7 @@
         align-items: center;
         gap: 10px;
     }
+    /* شارة عدد الملاحظات — باللون الأصفر */
     .visit-toggle .vt-badge {
         font-size: 11px;
         font-weight: 800;
@@ -201,9 +202,9 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        background: rgba(239, 68, 68, 0.15);
-        color: #f87171;
-        border: 1px solid rgba(239, 68, 68, 0.4);
+        background: rgba(251, 191, 36, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(251, 191, 36, 0.4);
     }
     .visit-toggle .vt-badge.ok {
         background: rgba(34, 197, 94, 0.15);
@@ -271,10 +272,15 @@
     .point-row .item-note {
         font-size: 12px;
         color: #fca5a5;
-        line-height: 1.5;
+        line-height: 1.6;
         word-break: break-word;
         font-weight: 600;
     }
+    .point-row .item-note .note-line {
+        display: block;
+        margin-bottom: 3px;
+    }
+    .point-row .item-note .note-line:last-child { margin-bottom: 0; }
     .point-row .item-status-ok {
         font-size: 11px;
         color: #4ade80;
@@ -357,12 +363,12 @@
    نقاط التقييم الثابتة والموحدة — مسطحة مع أيقونة لكل عنصر
    ================================================================ */
 const CHECK_POINTS = [
-    { key: 'doors_six',       name: 'الأبواب الـ6: جميعها سليمة ولا تتخلخل',        icon: 'fa-door-open' },
-    { key: 'doors_keys',      name: 'الأبواب والعدادات: مفاتيحها مرتبة ومجمعة',       icon: 'fa-key' },
+    { key: 'doors_six',       name: 'الأبواب: جميعها سليمة ولا تتخلخل [الأبواب الـ6]',        icon: 'fa-door-open' },
+    { key: 'doors_keys',      name: 'الأبواب: مفاتيحها مرتبة ومجمعة [الأبواب والعدادات]',       icon: 'fa-key' },
     { key: 'sidewalk_clean',  name: 'الرصيف: نظيف والبلاط سليم',                      icon: 'fa-road' },
     { key: 'septic_cover',    name: 'البيارة: إحكام الغطاء وسلامة الغطاس',            icon: 'fa-water' },
     { key: 'drain_sewer',     name: 'الصرف: سلامة غرفة تفتيش المجاري',                icon: 'fa-faucet-drip' },
-    { key: 'drain_yard',      name: 'الصرف: سلامة غرفة تفتيش الأحواش ونقاط التسليك',  icon: 'fa-faucet' },
+    { key: 'drain_yard',      name: 'الصرف: سلامة غرفة تفتيش الاحواش ونقاط التسليك',  icon: 'fa-faucet' },
     { key: 'meters_safe',     name: 'عدادات المياه والكهرباء: سلامتها بحالة جيدة',     icon: 'fa-gauge-high' },
     { key: 'pipes_safe',      name: 'المواسير الجانبية: سلامتها والتأكد من عدم تنقيطها', icon: 'fa-pipe-valve' },
     { key: 'yard_clean',      name: 'الحوش: تقييم مدى نظافته، وسلامة البلاط',         icon: 'fa-house' },
@@ -377,145 +383,61 @@ const CHECK_POINTS = [
     { key: 'lightwell_clean', name: 'المنور: نظافته وخلوه من الأمتعة والمهملات',      icon: 'fa-sun' },
     { key: 'ladder_safe',     name: 'سلم التسلق للسطح: سلامته وأمان الصعود',          icon: 'fa-ladder' },
     { key: 'roof_clean',      name: 'السطح: نظيف وسلامة البلاط',                      icon: 'fa-house-chimney' },
-    { key: 'roof_drains',     name: 'السطح: البلاعات وغطاها والتأكد من عدم انسدادها', icon: 'fa-circle-notch' },
+    { key: 'roof_drains',     name: 'السطح: البلاعات وغطاها والتاكد من عدم انسدادها', icon: 'fa-circle-notch' },
     { key: 'elroom_safe',     name: 'غرفة المصعد: سلامة الشباك والأبواب وفتحة التهوية', icon: 'fa-industry' },
     { key: 'elroom_drain',    name: 'غرفة المصعد: تصريف سقف المصعد',                  icon: 'fa-droplet' },
     { key: 'hightank_cover',  name: 'الخزان العلوي: سلامة وإحكام غطاء الخزان',        icon: 'fa-water' },
-    { key: 'hightank_float',  name: 'الخزان العلوي: سلامة العوامة',                   icon: 'fa-float' },
+    { key: 'hightank_float',  name: 'الخزان العلوي: سلامة والعوامة',                   icon: 'fa-float' },
     { key: 'hightank_net',    name: 'الخزان العلوي: سلامة الشبكة العلوية',            icon: 'fa-grip' },
     { key: 'hightank_valves', name: 'الخزان العلوي: سلامة محابس الشقق، وترقيمها',     icon: 'fa-valve' }
 ];
 
 /* ================================================================
-   قائمة العمائر العشر
+   قائمة العمائر — بيانات حقيقية
    ================================================================ */
-const BUILDINGS = ['ع.81', 'ع.82', 'ع.83', 'ع.84', 'ع.85', 'ع.86', 'ع.87', 'ع.88', 'ع.89', 'ع.90'];
+const BUILDINGS = ['ع35'];
 
 /* ================================================================
-   بيانات تجريبية
+   بيانات الزيارات الحقيقية
    ================================================================ */
-function emptyPoints() {
-    const obj = {};
-    CHECK_POINTS.forEach(p => { obj[p.key] = { note: null }; });
-    return obj;
-}
-function pointsWith(notes) {
-    const obj = emptyPoints();
-    Object.keys(notes).forEach(k => { obj[k] = { note: notes[k] }; });
-    return obj;
-}
-
 const visitsData = {
-    'ع.81': [
+    'ع35': [
         {
-            date: '2026-11-10',
-            points: pointsWith({
-                elevator_work: 'صوت غير طبيعي أثناء الحركة — يحتاج فحص فني عاجل',
-                doors_keys: 'مفاتيح بعض الشقق مفقودة وغير مرقمة',
-                roof_drains: 'بلاعة السطح الشمالية شبه مسدودة'
-            })
-        },
-        {
-            date: '2026-09-15',
-            points: pointsWith({
-                lowtank_cover: 'غطاء الخزان السفلي غير محكم الإغلاق'
-            })
-        }
-    ],
-    'ع.82': [
-        {
-            date: '2026-11-08',
-            points: pointsWith({
-                roof_clean: 'تجمع مياه راكدة بعد الأمطار الأخيرة',
-                sidewalk_clean: 'بعض البلاط مكسور عند مدخل العمارة'
-            })
-        },
-        { date: '2026-10-02', points: pointsWith({}) }
-    ],
-    'ع.83': [
-        {
-            date: '2026-11-12',
-            points: pointsWith({
-                stairs_walls: 'دهان جدار الدرج في الطابق الثالث متقشر',
-                stairs_light: 'لمبة الدرج في الطابق الثاني محروقة'
-            })
-        }
-    ],
-    'ع.84': [
-        {
-            date: '2026-11-05',
-            points: pointsWith({
-                entrance_paint: 'دهان مدخل العمارة بحاجة إلى تجديد',
-                pipes_safe: 'تنقيط بسيط من مواسير الصرف الجانبية'
-            })
-        },
-        {
-            date: '2026-08-20',
-            points: pointsWith({
-                drain_yard: 'نقطة تسليك الحوش بحاجة إلى تنظيف'
-            })
-        }
-    ],
-    'ع.85': [
-        {
-            date: '2026-11-14',
-            points: pointsWith({
-                drain_sewer: 'غرفة تفتيش المجاري بها تراكم رواسب',
-                lowtank_pump: 'الغطاس يعمل بشكل متقطع'
-            })
-        }
-    ],
-    'ع.86': [
-        {
-            date: '2026-11-01',
-            points: pointsWith({
-                yard_clean: 'تراكم نفايات بمدخل الحوش',
-                lightwell_clean: 'المنور يحتوي على أمتعة قديمة'
-            })
-        },
-        { date: '2026-09-10', points: pointsWith({}) }
-    ],
-    'ع.87': [
-        {
-            date: '2026-11-07',
-            points: pointsWith({
-                elevator_work: 'المصعد متوقف تماماً — يحتاج صيانة عاجلة',
-                elevator_maint: 'آخر صيانة دورية مضى عليها أكثر من 6 أشهر'
-            })
-        }
-    ],
-    'ع.88': [
-        {
-            date: '2026-11-13',
-            points: pointsWith({
-                roof_clean: 'تسرب مياه من السطح للطابق الأخير',
-                elroom_drain: 'تصريف سقف غرفة المصعد لا يعمل بكفاءة'
-            })
-        }
-    ],
-    'ع.89': [
-        {
-            date: '2026-11-11',
-            points: pointsWith({
-                hightank_cover: 'غطاء الخزان العلوي مكسور ويحتاج استبدال',
-                hightank_valves: 'بعض محابس الشقق غير مرقمة'
-            })
-        },
-        { date: '2026-10-05', points: pointsWith({}) }
-    ],
-    'ع.90': [
-        {
-            date: '2026-11-15',
-            points: pointsWith({
-                meters_safe: 'عداد كهرباء إحدى الشقق به تلف في الغطاء',
-                stores_general: 'مستودع الصيانة مزدحم ويحتاج إعادة تنظيم',
-                ladder_safe: 'سلم التسلق للسطح يحتاج تثبيت الدرجة الثالثة'
-            })
+            date: '2026-04-09',
+            points: {
+                doors_six:       { note: null },
+                doors_keys:      { note: 'المفاتيح غير مرتبة بعد.' },
+                sidewalk_clean:  { note: null },
+                septic_cover:    { note: null },
+                drain_sewer:     { note: null },
+                drain_yard:      { note: null },
+                meters_safe:     { note: null },
+                pipes_safe:      { note: null },
+                yard_clean:      { note: 'أغراض المستأجر متروكة في الحوش، لم تتم إزالتها بعد.\nبلاعات الحوش بدون أغطية.' },
+                stores_general:  { note: null },
+                lowtank_cover:   { note: null },
+                lowtank_pump:    { note: null },
+                entrance_paint:  { note: null },
+                elevator_work:   { note: null },
+                elevator_maint:  { note: null },
+                stairs_light:    { note: null },
+                stairs_walls:    { note: 'كرانيش السقف مكسرة (دور4)\nغطاء صندوق الحريق مخلوع (دور1)' },
+                lightwell_clean: { note: 'عمارة35 ليس فيها مناور.' },
+                ladder_safe:     { note: 'السلم مثبت بإحكام (لكن الميول حاد).' },
+                roof_clean:      { note: 'الجانب الايسر من السطح يحتاج بعض الترتيب (الجانب الأيمن بحالة ممتازة).' },
+                roof_drains:     { note: null },
+                elroom_safe:     { note: 'شبك حماية فتحة التهوية مخلوع.' },
+                elroom_drain:    { note: null },
+                hightank_cover:  { note: 'غطاء الخزان مفكوك مؤقتاً لغرض تصليح عوامة الخزان.' },
+                hightank_float:  { note: 'العوامة مصلحة حديثا.' },
+                hightank_net:    { note: null },
+                hightank_valves: { note: 'المحابس معروفة بالنظر لكن غير مرقمة.' }
+            }
         }
     ]
 };
 
-let currentBuilding = 'ع.81';
+let currentBuilding = 'ع35';
 
 /* ================================================================
    بناء شريط التنقل
@@ -568,6 +490,13 @@ function renderBuildingPage(b) {
         const pointsHtml = CHECK_POINTS.map(p => {
             const entry = v.points[p.key] || { note: null };
             const hasNote = !!entry.note;
+            let noteHtml = '';
+            if (hasNote) {
+                const lines = String(entry.note).split('\n').filter(l => l.trim() !== '');
+                noteHtml = `<div class="item-note">${lines.map(l => `<span class="note-line">📝 ${escapeHtml(l)}</span>`).join('')}</div>`;
+            } else {
+                noteHtml = `<div class="item-status-ok">لا توجد ملاحظات</div>`;
+            }
             return `
                 <div class="point-row ${hasNote ? 'has-note' : ''}">
                     <div class="item-icon">
@@ -575,9 +504,7 @@ function renderBuildingPage(b) {
                     </div>
                     <div class="item-body">
                         <div class="item-name">${p.name}</div>
-                        ${hasNote
-                            ? `<div class="item-note">📝 ${escapeHtml(entry.note)}</div>`
-                            : `<div class="item-status-ok">لا توجد ملاحظات</div>`}
+                        ${noteHtml}
                     </div>
                 </div>
             `;
